@@ -1,0 +1,123 @@
+/* ---------- Kolory: zmień tutaj, a zmienią się na całej stronie ---------- */
+:root {
+  --tlo: #ffffff;
+  --tekst: #34101c;
+  --bordo: #6d1a33;
+  --roz: #f6c9c4;
+  --roz-ciemny: #e59c98;
+  --morski: #0d6a70;
+  --niebo: #bfe3ea;
+  --slonce: #ffd98a;
+  --margines: max(5vw, 16px);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: var(--tlo);
+  color: var(--tekst);
+  font: 17px/1.55 Figtree, "Segoe UI", sans-serif;
+}
+
+h1, h2, h3, .logo { font-family: "Young Serif", Georgia, serif; font-weight: 400; line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(36px, 5vw, 52px); text-wrap: balance; }
+h2 { font-size: clamp(26px, 3vw, 34px); }
+h3 { font-size: 25px; }
+p { margin: 0; max-width: 60ch; }
+a { color: var(--bordo); text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--morski); outline-offset: 3px; }
+
+/* ---------- Menu ---------- */
+.pasek {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px;
+  padding: 10px var(--margines);
+  background: var(--bordo);
+}
+.logo { font-size: 23px; color: #fff; text-decoration: none; }
+.pasek nav { display: flex; gap: 20px; }
+.pasek nav a { color: #fff; text-decoration: none; padding: 9px 0; border-bottom: 2px solid transparent; }
+.pasek nav a:hover, .pasek nav a[aria-current] { border-color: var(--roz); }
+.pasek :focus-visible, .stopka :focus-visible { outline-color: #fff; }
+
+/* ---------- Strona główna: góra ---------- */
+.powitanie {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px;
+  padding: 32px var(--margines) 0;
+  background: var(--niebo);
+  overflow: hidden;
+}
+.powitanie .tekst { position: relative; z-index: 1; align-self: center; display: grid; gap: 22px; padding-bottom: 32px; }
+.powitanie .tekst p { font-size: 19px; max-width: 38ch; }
+.fasada { display: block; width: 100%; max-height: 74vh; align-self: end; overflow: visible; }
+
+.f-slonce, .f-swiatlo { fill: var(--slonce); }
+.f-chmura, .f-rama { fill: #fff; }
+.f-wzgorza { fill: #9fd0d6; }
+.f-mur { fill: var(--roz); }
+.f-cien { fill: var(--roz-ciemny); opacity: .45; }
+.f-gzyms { fill: #fff3ef; }
+.f-dach, .f-napis, .f-drzwi { fill: var(--bordo); }
+.f-litery { fill: #fff; font: 25px "Young Serif", Georgia, serif; letter-spacing: 5px; }
+.f-szyba { fill: #4b98a3; }
+.f-skrzynka, .f-markiza { fill: var(--morski); }
+.f-kwiaty { fill: #d8475c; }
+.f-ziemia { fill: var(--tekst); }
+
+/* ---------- Wybór liczby osób ---------- */
+.wybor { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 10px; }
+.wybor label { grid-column: 1 / -1; font-weight: 600; }
+.wybor select, .wybor button { font: inherit; min-height: 48px; border-radius: 6px; padding: 0 18px; }
+.wybor select { background: #fff; color: var(--tekst); border: 2px solid var(--bordo); }
+.wybor button { background: var(--bordo); color: #fff; border: 0; font-weight: 600; cursor: pointer; }
+.wybor button:hover { background: var(--tekst); }
+
+/* ---------- Pokoje ---------- */
+.szczyt {
+  display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px;
+  padding: 44px var(--margines);
+  background: var(--roz);
+}
+.pas { display: grid; gap: 28px; padding: 48px var(--margines) 64px; }
+.naglowek { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+.pokoje { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 32px; }
+
+.obraz { position: relative; aspect-ratio: 8 / 5; overflow: hidden; border-radius: 8px; }
+.obraz svg, .obraz img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.opis { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: baseline; padding-top: 16px; }
+.opis > * { grid-column: 1 / -1; }
+.opis h3 { grid-column: 1; }
+.opis .cena { grid-column: 2; }
+.cena strong { font-size: 25px; color: var(--bordo); }
+.gdzie { font-weight: 600; }
+.udogodnienia { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 6px 0 0; padding: 0; }
+.udogodnienia li { background: #e2f2f4; color: #0a4a4f; font-size: 15px; padding: 3px 10px; border-radius: 4px; }
+
+/* Kolory rysunków pokoi: inne na każdym piętrze */
+.pokoj { --sciana: #f6c9c4; --zaslona: #6d1a33; --koldra: #0d6a70; }
+.pokoj.odcien-2 { --sciana: #bfe3ea; --zaslona: #0d6a70; --koldra: #d8475c; }
+.pokoj.odcien-0 { --sciana: #8f2c48; --zaslona: #e59c98; --koldra: #f6c9c4; }
+.sciana { fill: var(--sciana); }
+.zaslona { fill: var(--zaslona); }
+.koldra { fill: var(--koldra); }
+.podloga { fill: #c98a6b; }
+.ciemny { fill: #4a2430; }
+.biel { fill: #fff; }
+.niebo { fill: #8fcbd6; }
+.slonce { fill: var(--slonce); }
+.linia { fill: none; stroke: #4a2430; stroke-width: 3; }
+
+/* ---------- Stopka ---------- */
+.stopka {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
+  padding: 32px var(--margines);
+  background: var(--bordo);
+}
+.stopka a { color: #fff; padding: 9px 0; }
+
+/* ---------- Telefon ---------- */
+@media (max-width: 680px) {
+  .powitanie, .pokoje { grid-template-columns: minmax(0, 1fr); }
+  .powitanie .tekst { padding-bottom: 0; }
+}

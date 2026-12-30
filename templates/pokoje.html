@@ -1,6 +1,22 @@
-<h1>Nasze pokoje</h1>
-<ul>
-  {% for p in pokoje %}
-    <li>Pokój {{ p.numer_pokoju }} – {{ p.cena_za_dobe }} zł</li>
-  {% endfor %}
-</ul>
+{% extends "base.html" %}
+{% from "_pokoj.html" import karta, wybor_osob, ile_osob %}
+{% block tytul %}Pokoje{% endblock %}
+
+{% block tresc %}
+<section class="szczyt">
+  <h1>Nasze pokoje</h1>
+  {{ wybor_osob(osoby) }}
+</section>
+
+<section class="pas">
+  {% if pokoje %}
+  <h2>{% if osoby > 1 %}Pokoje dla {{ osoby }} osób{% else %}Wszystkie pokoje{% endif %}</h2>
+  <div class="pokoje">
+    {% for p in pokoje %}{{ karta(p) }}{% endfor %}
+  </div>
+  {% else %}
+  <h2>Nie mamy pokoju dla tylu osób</h2>
+  <p>Wybierz mniejszą liczbę osób albo <a href="{{ url_for('pokoje') }}">zobacz wszystkie pokoje</a>.</p>
+  {% endif %}
+</section>
+{% endblock %}
