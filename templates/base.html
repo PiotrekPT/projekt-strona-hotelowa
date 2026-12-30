@@ -1,0 +1,32 @@
+{# Wspólny szkielet: menu i stopka dla wszystkich podstron #}
+{% set nazwa_hotelu = "Nasz Hotel" %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block tytul %}Strona główna{% endblock %} – {{ nazwa_hotelu }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="pasek">
+    <a class="logo" href="{{ url_for('index') }}">{{ nazwa_hotelu }}</a>
+    <nav aria-label="Menu główne">
+      <a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %}>Start</a>
+      <a href="{{ url_for('pokoje') }}" {% if request.endpoint == 'pokoje' %}aria-current="page"{% endif %}>Pokoje</a>
+    </nav>
+  </header>
+
+  <main>
+    {% block tresc %}{% endblock %}
+  </main>
+
+  <footer class="stopka">
+    <p class="logo">{{ nazwa_hotelu }}</p>
+    <a href="{{ url_for('pokoje') }}">Zobacz wszystkie pokoje</a>
+  </footer>
+</body>
+</html>

@@ -4,7 +4,7 @@ app = Flask(__name__)
 
 CONN_STR = (
     "DRIVER={ODBC Driver 18 for SQL Server};"
-    "SERVER=localhost\\SQLEXPRESS02;"   
+    "SERVER=localhost\\SQLEXPRESS;"   
     "DATABASE=HotelSiteDataBase;"                 
     "Trusted_Connection=yes;"         # logowanie kontem Windows
     "TrustServerCertificate=yes;"
@@ -15,11 +15,24 @@ def polacz():
     return pyodbc.connect(CONN_STR)
 
 
+def pobierz_pokoje(osoby=1):
+    # widok v_pokoje_oferta zwraca tylko czynne pokoje, razem z udogodnieniami
+    with polacz() as conn:
+        return conn.cursor().execute(
+            "SELECT * FROM v_pokoje_oferta WHERE pojemnosc >= ? ORDER BY cena_za_dobe",
+            osoby,
+        ).fetchall()
+
+
+@app.route("/")
+def index():
+    return render_template("index.html", pokoje=pobierz_pokoje())
+
+
 @app.route("/pokoje")
 def pokoje():
-    with polacz() as conn:
-        wiersze = conn.cursor().execute("SELECT * FROM Pokoje").fetchall()
-    return render_template("pokoje.html", pokoje=wiersze)
+    osoby = request.args.get("osoby", 1, type=int)   # np. /pokoje?osoby=4
+    return render_template("pokoje.html", pokoje=pobierz_pokoje(osoby), osoby=osoby)
 
 @app.route("/rezerwuj", methods=["POST"])
 def rezerwuj():

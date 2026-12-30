@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "_pokoj.html" import karta, wybor_osob %}
+
+{% block tresc %}
+<section class="powitanie">
+  <div class="tekst">
+    <h1>Znajdź pokój dla siebie</h1>
+    {% if pokoje %}
+    <p>Doba w naszym hotelu kosztuje od {{ "%.0f"|format(pokoje[0].cena_za_dobe) }} zł. Podaj liczbę osób, a pokażemy pasujące pokoje.</p>
+    {% endif %}
+    {{ wybor_osob(2) }}
+  </div>
+
+  {# Fasada hotelu: pętle rysują okna #}
+  <svg class="fasada" viewBox="0 0 640 520" role="img" aria-label="Rysunek fasady hotelu">
+    <circle class="f-slonce" cx="540" cy="96" r="44"/>
+    <path class="f-chmura" d="M20 150a24 24 0 0 1 24-24 34 34 0 0 1 64-8 26 26 0 0 1 34 32zM500 190a18 18 0 0 1 20-18 28 28 0 0 1 52-4 20 20 0 0 1 28 22z"/>
+    <path class="f-wzgorza" d="M-1200 520V440c300-90 800 60 1200-20c70-70 130-80 210-40s170-90 270-50 110 20 160 0c200-40 400 40 600 0V520H-1200z"/>
+
+    <path class="f-dach" d="M110 128l34-62h352l34 62z"/>
+    <path class="f-dach" d="M262 66l58-46 58 46z"/>
+    <path class="f-mur" d="M120 128h400v372H120z"/>
+    <path class="f-cien" d="M440 128h80v372h-80z"/>
+    <path class="f-gzyms" d="M108 122h424v14H108zM120 248h400v8H120zM120 368h400v8H120z"/>
+    <path class="f-napis" d="M236 80h168v34H236z"/>
+    <text class="f-litery" x="320" y="105" text-anchor="middle">HOTEL</text>
+
+    {% for y in [156, 276] %}{% for x in [150, 226, 302, 378, 454] %}
+    <g transform="translate({{ x }} {{ y }})">
+      <path class="f-rama" d="M-5 84V18a23 23 0 0 1 46 0v66z"/>
+      <path class="{{ 'f-swiatlo' if (x + y) % 5 == 1 or x == 302 else 'f-szyba' }}" d="M0 80V18a18 18 0 0 1 36 0v62z"/>
+      <path class="f-rama" d="M16 0h4v80h-4zM0 34h36v4H0z"/>
+      <path class="f-skrzynka" d="M-8 76h52v10H-8z"/>
+      <path class="f-kwiaty" d="M-6 76a7 7 0 0 1 13 0 7 7 0 0 1 12 0 7 7 0 0 1 12 0 7 7 0 0 1 11 0z"/>
+    </g>
+    {% endfor %}{% endfor %}
+
+    {% for x in [146, 414] %}
+    <path class="f-rama" d="M{{ x - 6 }} 400h92v76h-92z"/><path class="f-swiatlo" d="M{{ x }} 406h80v64h-80z"/>
+    <path class="f-rama" d="M{{ x + 38 }} 406h4v64h-4z"/>
+    <path class="f-markiza" d="M{{ x - 12 }} 390h104l8 26h-120z"/>
+    {% endfor %}
+
+    <path class="f-gzyms" d="M262 500V414a58 58 0 0 1 116 0v86z"/>
+    <path class="f-drzwi" d="M272 500v-84a48 48 0 0 1 96 0v84z"/>
+    <path class="f-swiatlo" d="M282 412a38 38 0 0 1 76 0zM284 422h30v44h-30zM326 422h30v44h-30z"/>
+    <path class="f-gzyms" d="M250 494h140v10H250zM238 504h164v10H238z"/>
+    <path class="f-ziemia" d="M-1200 510h2440v10h-2440z"/>
+  </svg>
+</section>
+
+<section class="pas">
+  <div class="naglowek">
+    <h2>Pokoje od najtańszego</h2>
+    <a href="{{ url_for('pokoje') }}">Wszystkie pokoje</a>
+  </div>
+  <div class="pokoje">
+    {% for p in pokoje[:2] %}{{ karta(p) }}{% endfor %}
+  </div>
+</section>
+{% endblock %}
