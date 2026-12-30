@@ -1,2 +1,2 @@
 # projekt-strona-hotelowa
-# dla Probierz
+# dla Probierz -lecjimyyyy
