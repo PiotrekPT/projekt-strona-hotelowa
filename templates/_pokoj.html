@@ -4,65 +4,13 @@
   {{ n }} {% if n == 1 %}osoba{% elif n in [2, 3, 4] %}osoby{% else %}osób{% endif %}
 {%- endmacro %}
 
-{# Rysunek pokoju. Zmienia się zależnie od danych z bazy: balkon, jacuzzi, liczba łóżek #}
-{% macro rysunek(p) %}
-{% set ma = p.udogodnienia or "" %}
-<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <rect class="sciana" width="400" height="250"/>
-  <rect class="podloga" y="196" width="400" height="54"/>
-  <path class="ciemny" d="M0 192h400v6H0z"/>
-
-  {# okno #}
-  <path class="biel" d="M34 196V84a46 46 0 0 1 92 0v112z"/>
-  <path class="niebo" d="M42 {{ 196 if 'Balkon' in ma else 150 }}V84a38 38 0 0 1 76 0v{{ 112 if 'Balkon' in ma else 66 }}z"/>
-  <circle class="slonce" cx="98" cy="86" r="11"/>
-  <path class="biel" d="M78 46h4v150h-4zM42 100h76v4H42z"/>
-  {% if 'Balkon' in ma %}
-  <path class="linia" d="M42 152h76M50 152v44M62 152v44M74 152v44M86 152v44M98 152v44M110 152v44"/>
-  {% else %}
-  <path class="sciana" d="M34 158h92v38H34z"/><path class="biel" d="M28 150h104v8H28z"/>
-  {% endif %}
-  <path class="zaslona" d="M22 34h30c2 60-6 110-16 162H22zM138 34h-30c-2 60 6 110 16 162h14z"/>
-  <path class="ciemny" d="M14 30h132v5H14z"/>
-
-  {% if 'Jacuzzi' in ma %}
-  {# jedno łóżko i wanna #}
-  <path class="zaslona" d="M160 196v-66a14 14 0 0 1 14-14h82a14 14 0 0 1 14 14v66z"/>
-  <path class="biel" d="M168 158h94v40h-94z"/><path class="koldra" d="M160 172h110v40H160z"/>
-  <path class="ciemny" d="M160 212h110v6H160z"/>
-  <path class="biel" d="M288 164h100v24a30 30 0 0 1-30 30h-40a30 30 0 0 1-30-30z"/>
-  <path class="niebo" d="M296 164h84v8h-84z"/>
-  <circle class="biel" cx="312" cy="156" r="8"/><circle class="biel" cx="328" cy="150" r="11"/><circle class="biel" cx="346" cy="155" r="9"/>
-  {% elif p.pojemnosc > 2 %}
-  {# łóżko podwójne i piętrowe #}
-  <path class="zaslona" d="M154 196v-66a14 14 0 0 1 14-14h82a14 14 0 0 1 14 14v66z"/>
-  <path class="biel" d="M162 158h94v40h-94z"/><path class="koldra" d="M154 172h110v40H154z"/>
-  <path class="ciemny" d="M154 212h110v6H154z"/>
-  <path class="ciemny" d="M284 76h7v142h-7zM381 76h7v142h-7z"/>
-  <path class="biel" d="M291 110h90v12h-90zM291 176h90v12h-90z"/>
-  <path class="koldra" d="M318 104h63v18h-63zM318 170h63v18h-63z"/>
-  <path class="ciemny" d="M284 122h104v6H284zM284 188h104v6H284z"/>
-  {% else %}
-  {# łóżko podwójne, lampka i obraz #}
-  <path class="zaslona" d="M176 196v-70a16 16 0 0 1 16-16h114a16 16 0 0 1 16 16v70z"/>
-  <path class="biel" d="M188 150h56v26h-56zM254 150h56v26h-56z"/>
-  <path class="koldra" d="M176 170h146v42H176z"/><path class="biel" d="M176 170h146v9H176z"/>
-  <path class="ciemny" d="M176 212h146v6H176z"/>
-  <path class="ciemny" d="M338 176h44v42h-44zM358 140h4v36h-4z"/>
-  <path class="slonce" d="M348 118h24l9 26h-42z"/>
-  <path class="biel" d="M222 44h54v44h-54z"/><path class="zaslona" d="M228 50h42v32h-42z"/>
-  <path class="niebo" d="M228 82l14-18 10 10 8-8 10 16z"/>
-  {% endif %}
-</svg>
-{% endmacro %}
-
 {% macro karta(p) %}
-<article class="pokoj odcien-{{ p.pietro % 3 }}">
+<article class="pokoj">
   <div class="obraz">
-    {{ rysunek(p) }}
-    {# Gdy dodasz zdjęcie, np. static/img/pokoje/102.jpg, samo zakryje rysunek #}
     {% if p.sciezka_zdjecia %}
-    <img src="{{ url_for('static', filename=p.sciezka_zdjecia.lstrip('/')) }}" alt="Pokój {{ p.numer_pokoju }}" onerror="this.remove()">
+      <img src="{{ url_for('static', filename=p.sciezka_zdjecia.lstrip('/')) }}" alt="Pokój {{ p.numer_pokoju }}">
+    {% else %}
+      <img src="{{ url_for('static', filename='img/pokoje/102.jpg') }}" alt="Pokój {{ p.numer_pokoju }}">
     {% endif %}
   </div>
   <div class="opis">
