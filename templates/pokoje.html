@@ -1,0 +1,6 @@
+<h1>Nasze pokoje</h1>
+<ul>
+  {% for p in pokoje %}
+    <li>Pokój {{ p.numer_pokoju }} – {{ p.cena_za_dobe }} zł</li>
+  {% endfor %}
+</ul>
